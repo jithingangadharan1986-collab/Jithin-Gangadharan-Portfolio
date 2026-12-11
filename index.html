@@ -3,325 +3,718 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jithin Gangadharan — AI Products, Build Log</title>
+<title>Jithin Gangadharan — Product Leader, Applied AI &amp; Enterprise SaaS</title>
+<meta name="description" content="Jithin Gangadharan — product and technology leader with 14+ years across product management, enterprise consulting and applied AI. Professional AI products and independent builds.">
+<meta property="og:title" content="Jithin Gangadharan — Product Leader, Applied AI &amp; Enterprise SaaS">
+<meta property="og:description" content="Turning complex business problems into intelligent products.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
-
   :root {
     --paper: #f5f6f4;
-    --paper-raised: #ffffff;
+    --raised: #ffffff;
     --ink: #14181c;
     --ink-soft: #4a5158;
-    --line: #dbe0e1;
+    --ink-faint: #7b838a;
+    --line: #dde2e2;
     --signal: #0e7c86;
+    --signal-deep: #0a5d65;
     --signal-soft: #e3f1f0;
-    --amber: #b5702a;
+    --amber: #a8641f;
     --amber-soft: #f6ecdf;
+    --violet: #5b4fa8;
+    --violet-soft: #ecebf7;
+    --dark: #0f1a1c;
+    --radius: 14px;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --serif: 'Fraunces', Georgia, serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 56px 24px 80px;
-  }
+  a { color: var(--signal-deep); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-  /* header */
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(245,246,244,0.88);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+  .brand span { color: var(--signal); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .cta {
+    color: #fff; background: var(--ink); padding: 8px 16px; border-radius: 999px;
+  }
+  .nav-links .cta:hover { background: var(--signal-deep); color: #fff; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 88px 0 72px; }
   .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--signal);
-    font-weight: 600;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal);
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px;
   }
   .eyebrow::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--signal);
-    display: inline-block;
-    box-shadow: 0 0 0 3px var(--signal-soft);
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--signal); box-shadow: 0 0 0 4px var(--signal-soft);
   }
-  h1 {
-    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    margin: 0 0 10px;
-    line-height: 1.15;
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+    line-height: 1.06; letter-spacing: -0.02em;
+    margin: 0 0 28px; max-width: 17ch;
   }
-  .lede {
-    font-size: 1.05rem;
-    color: var(--ink-soft);
-    max-width: 56ch;
-    margin: 0 0 8px;
+  .hero h1 em { font-style: normal; color: var(--signal); }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+  .hero p { margin: 0 0 16px; color: var(--ink-soft); font-size: 1.07rem; max-width: 60ch; }
+  .hero p strong { color: var(--ink); font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 1px solid var(--ink); transition: all .15s;
   }
-  .meta-line {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--signal-deep); border-color: var(--signal-deep); }
+  .btn-ghost { color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
 
-  /* log entries */
-  .log {
-    margin-top: 48px;
+  .panel {
+    background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 26px 22px;
   }
-  .entry {
-    display: grid;
-    grid-template-columns: 22px 1fr;
-    gap: 0;
-    position: relative;
+  .panel h3 {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; margin: 0 0 14px;
   }
-  .rail {
-    position: relative;
-    display: flex;
-    justify-content: center;
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 0.85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+    background: var(--signal-soft); color: var(--signal-deep);
   }
-  .rail::before {
-    content: "";
-    position: absolute;
-    top: 6px;
-    bottom: -32px;
-    width: 1px;
-    background: var(--line);
+  .panel + .panel { margin-top: 14px; }
+  .focus-list { list-style: none; margin: 0; padding: 0; }
+  .focus-list li {
+    padding: 9px 0; border-top: 1px solid var(--line); font-weight: 500; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 10px;
   }
-  .entry:last-child .rail::before { display: none; }
-  .dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--signal);
-    margin-top: 6px;
-    box-shadow: 0 0 0 4px var(--signal-soft);
-    z-index: 1;
+  .focus-list li:first-child { border-top: 0; padding-top: 0; }
+  .focus-list li::before { content: "→"; color: var(--amber); font-weight: 700; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 64px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
-  .card {
-    background: var(--paper-raised);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 24px 26px 26px;
-    margin: 0 0 32px 18px;
+  .stat { padding: 22px 20px 20px 0; }
+  .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+  .stat span { font-size: 0.86rem; color: var(--ink-soft); }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 88px 0; }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+  .sec-label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); font-weight: 600; margin-bottom: 12px; }
+  .sec-head h2 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    line-height: 1.1; letter-spacing: -0.015em; margin: 0;
   }
-  .card-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    margin-bottom: 4px;
+  .sec-head p { color: var(--ink-soft); margin: 0; max-width: 52ch; }
+
+  /* ---------- case studies ---------- */
+  .case {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 0;
+    background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 28px;
   }
-  .status-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--signal);
-    background: var(--signal-soft);
-    padding: 3px 9px;
-    border-radius: 4px;
+  .case:nth-of-type(even) .case-visual { order: -1; border-left: 0; border-right: 1px solid var(--line); }
+  .case-body { padding: 38px 40px 36px; }
+  .case-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .num { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-faint); font-weight: 600; }
+  .tag {
+    font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.09em;
+    padding: 4px 9px; border-radius: 5px; text-transform: uppercase;
   }
-  .proj-name {
-    font-size: 1.28rem;
-    font-weight: 700;
-    letter-spacing: -0.005em;
-  }
-  .tagline {
-    color: var(--ink-soft);
-    font-size: 0.98rem;
-    margin: 2px 0 18px;
-  }
-  .field {
-    margin-bottom: 14px;
-  }
+  .tag-live { color: var(--signal-deep); background: var(--signal-soft); }
+  .tag-live::before { content: "● "; }
+  .tag-design { color: var(--violet); background: var(--violet-soft); }
+  .tag-proto { color: var(--amber); background: var(--amber-soft); }
+  .case h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 4px; line-height: 1.2; }
+  .case .sub { color: var(--ink-soft); margin: 0 0 24px; font-size: 1rem; }
+  .field { margin-bottom: 18px; }
   .field-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 4px;
-    font-weight: 600;
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; margin-bottom: 5px;
   }
-  .field p {
-    margin: 0;
-    font-size: 0.96rem;
+  .field p { margin: 0; font-size: 0.97rem; }
+  .demonstrates {
+    background: var(--signal-soft); border-radius: 10px; padding: 14px 16px 12px; margin: 22px 0 16px;
   }
-  .stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 6px;
+  .demonstrates .field-label { color: var(--signal-deep); }
+  .demonstrates .chips { margin-top: 6px; gap: 6px; }
+  .demonstrates .chip { background: #fff; font-size: 0.8rem; padding: 4px 10px; }
+  .caps { list-style: none; margin: 4px 0 0; padding: 0; }
+  .caps li { position: relative; padding: 0 0 8px 18px; font-size: 0.95rem; }
+  .caps li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--signal); }
+  .caps b { font-weight: 600; }
+  .scope {
+    font-size: 0.86rem; color: var(--ink-soft); border-left: 2px solid var(--amber); padding: 2px 0 2px 12px; margin: 0;
   }
+  .scope b { color: var(--ink); font-weight: 600; }
+
+  .case-visual {
+    background: #f0f3f2; border-left: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center; padding: 34px 30px 18px; position: relative;
+  }
+  .case-visual svg { width: 100%; height: auto; display: block; }
+  .vis-note {
+    font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint); text-align: center; margin-top: 14px;
+  }
+
+  /* workflow (quote intake) */
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .flow-step {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 0.88rem; font-weight: 500;
+  }
+  .flow-step i {
+    font-style: normal; font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+    width: 24px; height: 24px; border-radius: 50%; background: var(--violet-soft); color: var(--violet);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .flow-step small { display: block; color: var(--ink-faint); font-weight: 400; font-size: 0.76rem; }
+  .flow-arrow { height: 14px; width: 2px; background: var(--line); margin-left: 25px; }
+  .flow-branch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .flow-branch .flow-step { font-size: 0.82rem; padding: 9px 11px; }
+  .flow-branch .auto i { background: var(--signal-soft); color: var(--signal-deep); }
+  .flow-branch .human i { background: var(--amber-soft); color: var(--amber); }
+  .flow-step.final { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .flow-step.final i { background: rgba(255,255,255,.14); color: #fff; }
+
+  /* ---------- independent ---------- */
+  .lab { background: var(--dark); color: #e9eeee; }
+  .lab .sec-label { color: #5fc4c9; }
+  .lab .sec-head p { color: #a9b6b8; }
+  .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lab-card {
+    background: #16252a; border: 1px solid #243a40; border-radius: var(--radius);
+    padding: 28px 26px 24px; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .lab-card:hover { transform: translateY(-3px); border-color: #3d6670; }
+  .lab-card .case-top { margin-bottom: 14px; }
+  .tag-lab { color: #7fe0d6; background: rgba(95,196,201,.12); }
+  .tag-lab::before { content: "● "; }
+  .lab-card h3 { font-size: 1.4rem; margin: 0 0 6px; letter-spacing: -0.01em; color: #fff; }
+  .lab-card .sub { color: #a9b6b8; font-size: 0.95rem; margin: 0 0 20px; }
+  .lab-card .field-label { color: #6f8589; }
+  .lab-card .field p { font-size: 0.9rem; color: #d3dcdd; }
+  .lab-card .demonstrates { background: rgba(95,196,201,.08); }
+  .lab-card .demonstrates .field-label { color: #5fc4c9; }
+  .lab-card .demonstrates p { color: #d3dcdd; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    background: var(--amber-soft);
-    color: var(--amber);
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-weight: 600;
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+    padding: 4px 9px; border-radius: 5px; background: rgba(214,155,90,.14); color: #e8b47a;
   }
+  .lab-card .spacer { flex: 1; }
+  .demo-link {
+    margin-top: 18px; display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border-radius: 10px; background: #fff; color: var(--ink);
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  }
+  .demo-link span { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-faint); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 10px; }
+  .demo-link:hover { background: #5fc4c9; }
+  .demo-link:hover span { color: var(--ink); }
+  .lab-foot { margin-top: 28px; color: #a9b6b8; font-size: 0.92rem; }
 
-  footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+  /* ---------- about ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .about-grid p { font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 18px; }
+  .path { list-style: none; margin: 0; padding: 0; position: relative; }
+  .path li { position: relative; padding: 0 0 22px 26px; }
+  .path li::before {
+    content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--signal);
   }
-  footer a {
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 1px;
-  }
-  footer a:hover { color: var(--signal); border-color: var(--signal); }
-  footer .sep { color: var(--line); }
+  .path li::after { content: ""; position: absolute; left: 5px; top: 20px; bottom: 0; width: 1px; background: var(--line); }
+  .path li:last-child::after { display: none; }
+  .path li:last-child::before { background: var(--signal); }
+  .path b { display: block; font-weight: 600; }
+  .path span { font-size: 0.88rem; color: var(--ink-soft); }
 
-  @media (max-width: 480px) {
-    .wrap { padding: 40px 16px 60px; }
-    .card { margin-left: 12px; padding: 20px 18px 22px; }
-    .rail { justify-content: flex-start; }
+  .contact {
+    margin-top: 72px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 44px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center;
   }
+  .contact h3 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .contact p { margin: 0; color: var(--ink-soft); }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; }
+  .contact-links a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px;
+    text-decoration: none; color: var(--ink); font-weight: 600; transition: all .15s;
+  }
+  .contact-links a span { font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); font-weight: 500; }
+  .contact-links a:hover { border-color: var(--signal); background: var(--signal-soft); }
+  .contact-links a.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .contact-links a.primary span { color: #b8c2c4; }
+  .contact-links a.primary:hover { background: var(--signal-deep); border-color: var(--signal-deep); }
 
+  footer { padding: 36px 0 48px; color: var(--ink-faint); font-size: 0.84rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px) {
+    .hero-grid, .about-grid, .contact, .sec-head { grid-template-columns: 1fr; gap: 28px; }
+    .case { grid-template-columns: 1fr; }
+    .case-visual, .case:nth-of-type(even) .case-visual { order: 1; border: 0; border-top: 1px solid var(--line); }
+    .lab-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .nav-links a:not(.cta) { display: none; }
+    .wrap { padding: 0 20px; }
+    .hero { padding: 56px 0 48px; }
+    section.block { padding: 64px 0; }
+    .case-body { padding: 28px 22px 26px; }
+    .case-visual { padding: 26px 18px 14px; }
+    .contact { padding: 28px 22px; }
+    .flow-branch { grid-template-columns: 1fr; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="eyebrow">Live · updated periodically</div>
-  <h1>AI products I've shipped outside my day job</h1>
-  <p class="lede">I'm a Senior Product Manager with 14+ years across engineering, solution consulting, and product — the last 2+ years focused entirely on AI products. At my day job I own Spruce (AI-powered grocery commerce, GPT-4o + RAG) and DSD (route optimization for a 150+ driver delivery fleet).The three products below are a different kind of proof: built outside work, end to end, by me — to get hands-on with the same LLM, RAG, and prompt-design decisions I make professionally, and to solve problems I actually ran into.Three tools, each built end to end to solve a real problem I ran into — not demos, not tutorials. Below: what each one does, why I built it, and what it's actually running on.</p>
-  <div class="meta-line">Jithin Gangadharan · Senior Product Manager, AI &amp; Enterprise SaaS</div>
-
-  <div class="log">
-
-    <div class="entry">
-      <div class="rail"><div class="dot"></div></div>
-      <div class="card">
-        <div class="card-top">
-          <span class="proj-name">PM Coach</span>
-          <span class="status-tag">LIVE</span>
-        </div>
-        <p class="tagline">An AI interview coaching agent that personalizes questions and scores your answers in real time.</p>
-
-        <div class="field">
-          <div class="field-label">The problem</div>
-          <p>Generic PM interview prep gives scripted feedback that has no idea what you've actually built — a PM who shipped a supply chain AI product gets treated identically to a fresh graduate. I was the user: I was prepping for exactly these interviews and the existing tools didn't reference my background at all.</p>
-        </div>
-        <div class="field">
-          <div class="field-label">What I built</div>
-          <p>I own the product decisions: the profile-first onboarding flow, the system prompt that injects a user's background into every call, the three-dimension scoring framework (Structure, Specificity, Impact), and the structured output format the UI parses and renders as live score bars. The LLM generates the text — I designed the product around it and what "good" means.</p>
-        </div>
-        <div class="field">
-          <div class="field-label">Stack</div>
-          <div class="stack">
-            <span class="pill">Claude Sonnet 4.5</span>
-            <span class="pill">Node.js + Express</span>
-            <span class="pill">Vanilla JS/HTML/CSS</span>
-            <span class="pill">Replit</span>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field-label">Live</div>
-          <p><a href="https://anthropic-proxy--jithing1986.replit.app" target="_blank" rel="noopener" style="color:var(--signal); font-weight:600;">anthropic-proxy--jithing1986.replit.app →</a></p>
-        </div>
-      </div>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">Jithin Gangadharan<span>.</span></a>
+    <div class="nav-links">
+      <a href="#work">Enterprise AI</a>
+      <a href="#lab">Build Lab</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Let's connect</a>
     </div>
-
-    <div class="entry">
-      <div class="rail"><div class="dot"></div></div>
-      <div class="card">
-        <div class="card-top">
-          <span class="proj-name">RecoverStrong</span>
-          <span class="status-tag">LIVE</span>
-        </div>
-        <p class="tagline">An AI recovery app built for post-cancer treatment patients.</p>
-
-        <div class="field">
-          <div class="field-label">The problem</div>
-          <p>Generic fitness and nutrition apps don't account for treatment cycles, and most nutrition guidance isn't built around Indian food — so recovering patients are left adapting advice that wasn't made for their situation.</p>
-        </div>
-        <div class="field">
-          <div class="field-label">What I built</div>
-          <p>An app that generates fitness and nutrition plans adapted to a patient's treatment cycle, built around Indian foods from the ground up rather than adapted after the fact.</p>
-        </div>
-        <div class="field">
-          <div class="field-label">Stack</div>
-          <div class="stack">
-            <span class="pill">Claude API</span>
-            <span class="pill">Vercel</span>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field-label">Live</div>
-          <p><a href="https://recoverstrongv2.vercel.app" target="_blank" rel="noopener" style="color:var(--signal); font-weight:600;">recoverstrongv2.vercel.app →</a></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="rail"><div class="dot"></div></div>
-      <div class="card">
-        <div class="card-top">
-          <span class="proj-name">SplitEasy</span>
-          <span class="status-tag">LIVE</span>
-        </div>
-        <p class="tagline">A real-time group expense splitter that doesn't cap out at 15–20 people.</p>
-
-        <div class="field">
-          <div class="field-label">The problem</div>
-          <p>GPay and PhonePe both cap group payment splits at 15–20 members, which breaks down fast for trips, shared households, or any larger group expense.</p>
-        </div>
-        <div class="field">
-          <div class="field-label">What I built</div>
-          <p>A group expense tracker with live sync across all members and direct UPI deep-link payments — so settling up doesn't require leaving the app or hitting a group-size wall.</p>
-        </div>
-        <div class="field">
-          <div class="field-label">Stack</div>
-          <div class="stack">
-            <span class="pill">Supabase</span>
-            <span class="pill">UPI deep links</span>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field-label">Live</div>
-          <p><a href="https://spliteasy-eta.vercel.app/" target="_blank" rel="noopener" style="color:var(--signal); font-weight:600;">spliteasy-eta.vercel.app →</a></p>
-        </div>
-      </div>
-    </div>
-
   </div>
+</nav>
 
-  <footer>
-    <a href="mailto:jithingangadharan1986@gmail.com">Email</a>
-    <span class="sep">/</span>
-    <a href="https://www.linkedin.com/in/jithin-gangadharan-5b97b341" target="_blank" rel="noopener">LinkedIn</a>
-  </footer>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Product Leader · Applied AI · Enterprise SaaS</div>
+    <h1>Turning complex business problems into <em>intelligent products</em></h1>
 
-</div>
+    <div class="hero-grid">
+      <div>
+        <p>I am a product and technology leader with <strong>14+ years of experience</strong> across product management, enterprise consulting and digital transformation, with experience at <strong>Nagarro, Bosch and Cognizant</strong>.</p>
+        <p>I work at the intersection of AI, enterprise SaaS and customer-centric product innovation. I identify commercially meaningful problems, design AI-powered solutions, rapidly prototype concepts and translate customer needs into scalable product capabilities.</p>
+        <p>This portfolio showcases professional product experience alongside independent applications I have built — demonstrating how I discover, design and build products.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">See my work ↓</a>
+          <a href="https://www.linkedin.com/in/jithin-gangadharan-5b97b341" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h3>What I bring</h3>
+          <div class="chips">
+            <span class="chip">Customer discovery &amp; product strategy</span>
+            <span class="chip">B2B enterprise SaaS</span>
+            <span class="chip">AI agents, LLMs &amp; RAG</span>
+            <span class="chip">Rapid prototyping with Claude</span>
+            <span class="chip">Enterprise integrations</span>
+            <span class="chip">Human-in-the-loop workflows</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Professional focus</h3>
+          <ul class="focus-list">
+            <li>Senior &amp; Principal Product Management</li>
+            <li>Forward Deployed Product Management</li>
+            <li>Enterprise AI Transformation</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>14+</b><span>years across product, consulting &amp; engineering</span></div>
+      <div class="stat"><b>2</b><span>live professional products — Spruce &amp; DSD</span></div>
+      <div class="stat"><b>5,000+</b><span>SKUs in Spruce's conversational catalog</span></div>
+      <div class="stat"><b>3</b><span>independent apps built &amp; shipped end to end</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ENTERPRISE AI ================= -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">01 — Professional work</div>
+        <h2>Enterprise AI &amp; Product Innovation</h2>
+      </div>
+      <p>Live products, solution designs and prototypes from my professional work. Each is labelled by maturity, and impact is stated only where it can be verified.</p>
+    </div>
+
+    <!-- 01 Spruce -->
+    <article class="case reveal">
+      <div class="case-body">
+        <div class="case-top"><span class="num">01</span><span class="tag tag-live">Live professional product</span></div>
+        <h3>Spruce</h3>
+        <p class="sub">Conversational AI Commerce</p>
+        <div class="field"><div class="field-label">Problem</div>
+          <p>Traditional online shopping requires customers to navigate categories and search for individual products.</p></div>
+        <div class="field"><div class="field-label">My approach</div>
+          <p>Led product development of a conversational shopping experience using GPT-4o and retrieval-augmented generation (RAG), connecting natural-language enquiries to a product catalog.</p></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <div class="chips"><span class="chip">AI product ownership</span><span class="chip">Conversational UX</span><span class="chip">LLM integration</span><span class="chip">Retrieval &amp; catalog discovery</span></div></div>
+        <p class="scope"><b>Impact / scope:</b> Supports a catalog of 5,000+ SKUs. No conversion or revenue uplift is claimed.</p>
+      </div>
+      <div class="case-visual" aria-label="Illustration: a shopper asks for ingredients in natural language and receives matched catalog products">
+        <svg viewBox="0 0 360 300" role="img">
+          <title>Conversational shopping illustration</title>
+          <rect x="70" y="4" width="220" height="292" rx="22" fill="#fff" stroke="#dde2e2"/>
+          <rect x="70" y="4" width="220" height="40" rx="22" fill="#0e7c86"/>
+          <rect x="70" y="26" width="220" height="18" fill="#0e7c86"/>
+          <circle cx="94" cy="24" r="8" fill="#e3f1f0"/>
+          <text x="110" y="28" font-family="Inter" font-size="11" font-weight="600" fill="#fff">Shopping assistant</text>
+          <rect x="128" y="58" width="150" height="44" rx="12" fill="#14181c"/>
+          <text x="139" y="76" font-family="Inter" font-size="9.5" fill="#fff">Everything for a veg pasta</text>
+          <text x="139" y="90" font-family="Inter" font-size="9.5" fill="#fff">dinner for 4, under ₹800</text>
+          <rect x="82" y="114" width="150" height="30" rx="12" fill="#e3f1f0"/>
+          <text x="93" y="133" font-family="Inter" font-size="9.5" fill="#0a5d65">Here's a basket for you:</text>
+          <g font-family="Inter" font-size="9">
+            <rect x="82" y="154" width="196" height="30" rx="8" fill="#f5f6f4" stroke="#dde2e2"/>
+            <rect x="88" y="160" width="18" height="18" rx="4" fill="#f6ecdf"/>
+            <text x="114" y="173" fill="#14181c">Penne pasta · 500 g</text><text x="246" y="173" fill="#4a5158">₹120</text>
+            <rect x="82" y="188" width="196" height="30" rx="8" fill="#f5f6f4" stroke="#dde2e2"/>
+            <rect x="88" y="194" width="18" height="18" rx="4" fill="#ecebf7"/>
+            <text x="114" y="207" fill="#14181c">Tomato passata · 700 g</text><text x="246" y="207" fill="#4a5158">₹185</text>
+            <rect x="82" y="222" width="196" height="30" rx="8" fill="#f5f6f4" stroke="#dde2e2"/>
+            <rect x="88" y="228" width="18" height="18" rx="4" fill="#e3f1f0"/>
+            <text x="114" y="241" fill="#14181c">Bell peppers · 3 pc</text><text x="246" y="241" fill="#4a5158">₹96</text>
+          </g>
+          <rect x="82" y="262" width="196" height="24" rx="12" fill="#0e7c86"/>
+          <text x="180" y="278" text-anchor="middle" font-family="Inter" font-size="9.5" font-weight="600" fill="#fff">Add all to cart</text>
+          <g font-family="JetBrains Mono" font-size="8" fill="#7b838a">
+            <text x="0" y="80">intent</text><line x1="34" y1="77" x2="124" y2="77" stroke="#a8641f" stroke-dasharray="2 3"/>
+            <text x="300" y="203">RAG</text><text x="300" y="214">match</text><line x1="282" y1="200" x2="298" y2="200" stroke="#a8641f" stroke-dasharray="2 3"/>
+          </g>
+        </svg>
+        <div class="vis-note">Illustrative · synthetic data</div>
+      </div>
+    </article>
+
+    <!-- 02 Quote intake -->
+    <article class="case reveal">
+      <div class="case-body">
+        <div class="case-top"><span class="num">02</span><span class="tag tag-design">Solution design</span></div>
+        <h3>AI-Powered Quote Intake Agent</h3>
+        <p class="sub">From unstructured customer requests to structured quote lines</p>
+        <div class="field"><div class="field-label">Problem</div>
+          <p>Sales teams manually interpret product descriptions in customer emails and PDFs and map them to catalog items.</p></div>
+        <div class="field"><div class="field-label">My approach</div>
+          <p>Identified the opportunity during enterprise discovery and designed an AI agent to extract line items and quantities, retrieve candidate catalog IDs using historical sales mappings, and route low-confidence matches for human review.</p></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <div class="chips"><span class="chip">Enterprise AI discovery</span><span class="chip">Document extraction</span><span class="chip">Semantic matching</span><span class="chip">Agentic workflow design</span><span class="chip">Human oversight</span></div></div>
+        <p class="scope"><b>Impact / scope:</b> Designed to reduce manual effort and improve quote accuracy and turnaround; outcomes are not yet validated.</p>
+      </div>
+      <div class="case-visual" aria-label="Proposed agent workflow">
+        <div class="field-label" style="margin-bottom:12px">Proposed workflow</div>
+        <div class="flow">
+          <div class="flow-step"><i>1</i><div>Customer email / PDF<small>Unstructured request arrives</small></div></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-step"><i>2</i><div>Line-item extraction<small>Products, specs &amp; quantities</small></div></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-step"><i>3</i><div>Historical mapping &amp; catalog retrieval<small>Candidate catalog IDs</small></div></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-step"><i>4</i><div>Confidence assessment</div></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-branch">
+            <div class="flow-step auto"><i>✓</i><div>High confidence<small>Automatic mapping</small></div></div>
+            <div class="flow-step human"><i>!</i><div>Low confidence<small>Human review</small></div></div>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-step final"><i>→</i><div>Structured quote lines</div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 Prototyping -->
+    <article class="case reveal">
+      <div class="case-body">
+        <div class="case-top"><span class="num">03</span><span class="tag tag-proto">Functional prototype</span></div>
+        <h3>AI-Driven Enterprise Prototyping</h3>
+        <p class="sub">Making future enterprise workflows tangible before engineering investment</p>
+        <div class="field"><div class="field-label">Problem</div>
+          <p>Traditional discovery workshops rely on documents and discussions, making future enterprise workflows difficult to visualize.</p></div>
+        <div class="field"><div class="field-label">My approach</div>
+          <p>Used Claude to translate complex customer requirements into functional CRM prototypes covering product search, quotation and sales workflows. Presented the concepts during customer discussions to support feedback and requirements validation before engineering investment.</p></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <div class="chips"><span class="chip">Forward deployed product thinking</span><span class="chip">Rapid AI-assisted prototyping</span><span class="chip">Customer discovery</span><span class="chip">Stakeholder alignment</span></div></div>
+        <p class="scope"><b>Impact / scope:</b> Functional prototypes used to make proposed workflows tangible; no production deployment is claimed.</p>
+      </div>
+      <div class="case-visual" aria-label="Illustration: requirements turned into a CRM quotation prototype">
+        <svg viewBox="0 0 360 290" role="img">
+          <title>Requirements to prototype illustration</title>
+          <g font-family="Inter">
+            <rect x="4" y="30" width="92" height="118" rx="8" fill="#fff" stroke="#dde2e2"/>
+            <text x="14" y="50" font-size="8.5" font-weight="600" fill="#14181c">Requirements</text>
+            <g fill="#dde2e2"><rect x="14" y="60" width="70" height="5" rx="2"/><rect x="14" y="72" width="58" height="5" rx="2"/><rect x="14" y="84" width="66" height="5" rx="2"/><rect x="14" y="96" width="46" height="5" rx="2"/><rect x="14" y="108" width="62" height="5" rx="2"/><rect x="14" y="120" width="52" height="5" rx="2"/></g>
+            <path d="M100 89 C 118 89, 118 89, 132 89" stroke="#a8641f" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+            <polygon points="132,85 140,89 132,93" fill="#a8641f"/>
+            <rect x="104" y="100" width="34" height="16" rx="8" fill="#f6ecdf"/>
+            <text x="121" y="111" text-anchor="middle" font-size="7.5" font-weight="600" fill="#a8641f">Claude</text>
+
+            <rect x="146" y="8" width="210" height="274" rx="10" fill="#fff" stroke="#dde2e2"/>
+            <rect x="146" y="8" width="210" height="26" rx="10" fill="#14181c"/>
+            <rect x="146" y="24" width="210" height="10" fill="#14181c"/>
+            <circle cx="160" cy="21" r="3" fill="#e0675c"/><circle cx="170" cy="21" r="3" fill="#e8b47a"/><circle cx="180" cy="21" r="3" fill="#5fc4c9"/>
+            <text x="196" y="24" font-size="8" fill="#b8c2c4">CRM · New quotation</text>
+            <rect x="158" y="44" width="186" height="20" rx="6" fill="#f5f6f4" stroke="#dde2e2"/>
+            <text x="168" y="57" font-size="8" fill="#7b838a">🔍  Search products…</text>
+            <text x="158" y="82" font-size="8" font-weight="600" fill="#4a5158">ITEM</text><text x="268" y="82" font-size="8" font-weight="600" fill="#4a5158">QTY</text><text x="306" y="82" font-size="8" font-weight="600" fill="#4a5158">PRICE</text>
+            <line x1="158" y1="88" x2="344" y2="88" stroke="#dde2e2"/>
+            <g font-size="8.5" fill="#14181c">
+              <text x="158" y="104">Industrial valve A-20</text><text x="272" y="104">12</text><text x="306" y="104">4,800</text>
+              <line x1="158" y1="112" x2="344" y2="112" stroke="#eef0f0"/>
+              <text x="158" y="128">Pressure sensor P-7</text><text x="272" y="128">30</text><text x="306" y="128">2,250</text>
+              <line x1="158" y1="136" x2="344" y2="136" stroke="#eef0f0"/>
+              <text x="158" y="152">Service plan · 1 yr</text><text x="275" y="152">1</text><text x="306" y="152">1,200</text>
+            </g>
+            <rect x="158" y="166" width="186" height="46" rx="8" fill="#e3f1f0"/>
+            <text x="168" y="184" font-size="8" fill="#0a5d65">Stage</text>
+            <g><rect x="168" y="191" width="38" height="12" rx="6" fill="#0e7c86"/><rect x="210" y="191" width="38" height="12" rx="6" fill="#0e7c86"/><rect x="252" y="191" width="38" height="12" rx="6" fill="#fff"/><rect x="294" y="191" width="38" height="12" rx="6" fill="#fff"/></g>
+            <text x="158" y="234" font-size="9" font-weight="600" fill="#14181c">Total</text><text x="344" y="234" text-anchor="end" font-size="11" font-weight="700" fill="#14181c">8,250</text>
+            <rect x="158" y="248" width="88" height="22" rx="11" fill="#14181c"/><text x="202" y="263" text-anchor="middle" font-size="8.5" font-weight="600" fill="#fff">Submit quote</text>
+            <rect x="252" y="248" width="92" height="22" rx="11" fill="#fff" stroke="#dde2e2"/><text x="298" y="263" text-anchor="middle" font-size="8.5" font-weight="600" fill="#14181c">Share for feedback</text>
+
+            <rect x="4" y="174" width="92" height="54" rx="8" fill="#f6ecdf"/>
+            <text x="14" y="192" font-size="8.5" font-weight="600" fill="#a8641f">Customer</text>
+            <text x="14" y="205" font-size="8" fill="#a8641f">feedback loop</text>
+            <text x="14" y="218" font-size="8" fill="#a8641f">before build ↺</text>
+          </g>
+        </svg>
+        <div class="vis-note">Illustrative · synthetic data</div>
+      </div>
+    </article>
+
+    <!-- 04 DSD -->
+    <article class="case reveal">
+      <div class="case-body">
+        <div class="case-top"><span class="num">04</span><span class="tag tag-live">Live professional product</span></div>
+        <h3>DSD — Direct Store Delivery Platform</h3>
+        <p class="sub">Route optimization, electronic proof of delivery and live operational visibility for field distribution</p>
+        <div class="field"><div class="field-label">Problem</div>
+          <p>Last-mile distribution across large driver fleets and store networks was running on a legacy app built for a smaller scale. It needed constant connectivity, routes were planned manually, there was no proof of delivery, and managers had no view of what was happening on the ground. In low-connectivity areas, reps bypassed the app and kept paper notebooks, and end-of-day reconciliation took 45–60 minutes.</p></div>
+        <div class="field"><div class="field-label">What we delivered</div>
+          <ul class="caps">
+            <li><b>Route optimization</b> — vehicle routing optimization (VRP) to plan efficient delivery sequences across the fleet</li>
+            <li><b>Electronic proof of delivery (ePOD)</b> — a digital evidence trail for every drop, replacing paper confirmation</li>
+            <li><b>Real-time manager view</b> — warehouse and distribution managers see plans against live execution and can take preventive action before deliveries slip</li>
+            <li><b>Offline-first field app</b> — a non-negotiable requirement that came out of field research, so reps keep working without connectivity</li>
+            <li><b>Digital payments</b> — UPI QR collection alongside cash at the store</li>
+            <li><b>Headless, ERP-agnostic design</b> — integrated with SAP ERP through an integration layer, so the same app can be deployed for clients running different ERPs</li>
+          </ul></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <div class="chips"><span class="chip">End-to-end product ownership</span><span class="chip">Field research to requirements</span><span class="chip">Optimization</span><span class="chip">Operational visibility</span><span class="chip">Enterprise integration</span><span class="chip">Enterprise-scale execution</span></div></div>
+        <p class="scope"><b>Impact / scope:</b> Operational scope of approximately 150–200 drivers and 1,000+ stores. Optimization is not presented as generative AI.</p>
+      </div>
+      <div class="case-visual" aria-label="Illustration: optimized routes with proof-of-delivery and an at-risk alert on the manager view">
+        <svg viewBox="0 0 360 290" role="img">
+          <title>Route optimization illustration</title>
+          <rect x="4" y="4" width="352" height="282" rx="10" fill="#fff" stroke="#dde2e2"/>
+          <g stroke="#eef0f0"><line x1="4" y1="74" x2="356" y2="74"/><line x1="4" y1="144" x2="356" y2="144"/><line x1="4" y1="214" x2="356" y2="214"/><line x1="92" y1="4" x2="92" y2="286"/><line x1="180" y1="4" x2="180" y2="286"/><line x1="268" y1="4" x2="268" y2="286"/></g>
+          <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M180 150 L132 112 L96 78 L46 92 L70 140 L180 150" stroke="#0e7c86"/>
+            <path d="M180 150 L238 98 L300 46 L322 112 L262 134 L180 150" stroke="#a8641f"/>
+            <path d="M180 150 L120 196 L64 236 L128 258 L206 232 L180 150" stroke="#5b4fa8"/>
+            <path d="M180 150 L262 196 L318 236 L288 172 L180 150" stroke="#0a5d65" stroke-dasharray="1 0"/>
+          </g>
+          <g fill="#fff" stroke-width="2">
+            <circle cx="132" cy="112" r="5" stroke="#0e7c86"/><circle cx="96" cy="78" r="5" stroke="#0e7c86"/><circle cx="46" cy="92" r="5" stroke="#0e7c86"/><circle cx="70" cy="140" r="5" stroke="#0e7c86"/>
+            <circle cx="238" cy="98" r="5" stroke="#a8641f"/><circle cx="300" cy="46" r="5" stroke="#a8641f"/><circle cx="322" cy="112" r="5" stroke="#a8641f"/><circle cx="262" cy="134" r="5" stroke="#a8641f"/>
+            <circle cx="120" cy="196" r="5" stroke="#5b4fa8"/><circle cx="64" cy="236" r="5" stroke="#5b4fa8"/><circle cx="128" cy="258" r="5" stroke="#5b4fa8"/><circle cx="206" cy="232" r="5" stroke="#5b4fa8"/>
+            <circle cx="262" cy="196" r="5" stroke="#0a5d65"/><circle cx="318" cy="236" r="5" stroke="#0a5d65"/><circle cx="288" cy="172" r="5" stroke="#0a5d65"/>
+          </g>
+          <rect x="166" y="136" width="28" height="28" rx="6" fill="#14181c"/>
+          <text x="180" y="154" text-anchor="middle" font-family="JetBrains Mono" font-size="8" font-weight="600" fill="#fff">DC</text>
+          <g font-family="Inter" font-size="8.5" fill="#4a5158">
+            <rect x="14" y="14" width="112" height="44" rx="6" fill="#f5f6f4"/>
+            <text x="22" y="30">Plan vs. live · 15 stops</text>
+            <text x="22" y="46" fill="#0a5d65" font-weight="600">12 on track</text>
+          </g>
+          <g font-family="Inter">
+            <rect x="186" y="12" width="162" height="26" rx="6" fill="#fdf1e6" stroke="#e8b47a"/>
+            <circle cx="198" cy="25" r="4" fill="#a8641f"/>
+            <text x="208" y="28" font-size="8.5" font-weight="600" fill="#a8641f">Route B running late · reassign</text>
+            <line x1="300" y1="38" x2="300" y2="46" stroke="#a8641f" stroke-dasharray="2 2"/>
+            <rect x="214" y="250" width="134" height="30" rx="6" fill="#e3f1f0"/>
+            <path d="M224 265 l4 4 l8 -8" stroke="#0a5d65" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <text x="242" y="262" font-size="8.5" font-weight="600" fill="#0a5d65">ePOD captured</text>
+            <text x="242" y="274" font-size="7.5" fill="#4a5158">Signature · photo · time</text>
+            <line x1="318" y1="241" x2="318" y2="250" stroke="#0e7c86"/>
+          </g>
+        </svg>
+        <div class="vis-note">Illustrative · synthetic data</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= BUILD LAB ================= -->
+<section class="block lab" id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">02 — Independent work</div>
+        <h2>Independent Products &amp; AI Build Lab</h2>
+      </div>
+      <p>A collection of independent projects demonstrating my builder mindset, experimentation and ability to turn ideas into working applications. Each was built end to end to solve a real problem I ran into — not demos, not tutorials.</p>
+    </div>
+
+    <div class="lab-grid">
+      <article class="lab-card reveal">
+        <div class="case-top"><span class="tag tag-lab">Live</span></div>
+        <h3>PM Coach</h3>
+        <p class="sub">AI-powered interview coaching that personalizes questions and scores your answers in real time.</p>
+        <div class="field"><div class="field-label">The problem</div>
+          <p>Generic PM interview prep gives scripted feedback that has no idea what you've actually built — a PM who shipped a supply chain AI product gets treated identically to a fresh graduate. I was the user: I was prepping for exactly these interviews and the existing tools didn't reference my background at all.</p></div>
+        <div class="field"><div class="field-label">What I built</div>
+          <p>I own the product decisions: the profile-first onboarding flow, the system prompt that injects a user's background into every call, the three-dimension scoring framework (Structure, Specificity, Impact), and the structured output format the UI parses and renders as live score bars. The LLM generates the text — I designed the product around it and what "good" means.</p></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <p style="font-size:.88rem;margin:0">Independent AI product development and user-focused problem solving.</p></div>
+        <div class="field"><div class="field-label">Stack</div>
+          <div class="pills"><span class="pill">Claude Sonnet 4.5</span><span class="pill">Node.js + Express</span><span class="pill">Vanilla JS/HTML/CSS</span><span class="pill">Replit</span></div></div>
+        <div class="spacer"></div>
+        <a class="demo-link" href="https://anthropic-proxy--jithing1986.replit.app" target="_blank" rel="noopener">Try the live app ↗<span>replit.app</span></a>
+      </article>
+
+      <article class="lab-card reveal">
+        <div class="case-top"><span class="tag tag-lab">Live</span></div>
+        <h3>RecoverStrong</h3>
+        <p class="sub">A personalized AI recovery assistant built for post-cancer treatment patients.</p>
+        <div class="field"><div class="field-label">The problem</div>
+          <p>Generic fitness and nutrition apps don't account for treatment cycles, and most nutrition guidance isn't built around Indian food — so recovering patients are left adapting advice that wasn't made for their situation.</p></div>
+        <div class="field"><div class="field-label">What I built</div>
+          <p>An app that generates fitness and nutrition plans adapted to a patient's treatment cycle, built around Indian foods from the ground up rather than adapted after the fact.</p></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <p style="font-size:.88rem;margin:0">Zero-to-one product thinking and personalization.</p></div>
+        <div class="field"><div class="field-label">Stack</div>
+          <div class="pills"><span class="pill">Claude API</span><span class="pill">Vercel</span></div></div>
+        <div class="spacer"></div>
+        <a class="demo-link" href="https://recoverstrongv2.vercel.app" target="_blank" rel="noopener">Try the live app ↗<span>vercel.app</span></a>
+      </article>
+
+      <article class="lab-card reveal">
+        <div class="case-top"><span class="tag tag-lab">Live</span></div>
+        <h3>SplitEasy</h3>
+        <p class="sub">A real-time group expense splitter that doesn't cap out at 15–20 people.</p>
+        <div class="field"><div class="field-label">The problem</div>
+          <p>GPay and PhonePe both cap group payment splits at 15–20 members, which breaks down fast for trips, shared households, or any larger group expense.</p></div>
+        <div class="field"><div class="field-label">What I built</div>
+          <p>A group expense tracker with live sync across all members and direct UPI deep-link payments — so settling up doesn't require leaving the app or hitting a group-size wall.</p></div>
+        <div class="demonstrates"><div class="field-label">What this demonstrates</div>
+          <p style="font-size:.88rem;margin:0">Independent product development and practical workflow design.</p></div>
+        <div class="field"><div class="field-label">Stack</div>
+          <div class="pills"><span class="pill">Supabase</span><span class="pill">UPI deep links</span></div></div>
+        <div class="spacer"></div>
+        <a class="demo-link" href="https://spliteasy-eta.vercel.app/" target="_blank" rel="noopener">Try the live app ↗<span>vercel.app</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT & CONTACT ================= -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">03 — About</div>
+        <h2>About &amp; contact</h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <p>I enjoy working directly with customers and cross-functional teams to identify valuable problems, test ideas quickly and shape practical technology solutions.</p>
+        <p>My focus is on enterprise AI, agentic workflows and B2B SaaS products that connect customer needs with measurable business outcomes.</p>
+      </div>
+      <div class="panel">
+        <h3>Career path</h3>
+        <ul class="path">
+          <li><b>Software Engineering</b><span>Building the systems first-hand</span></li>
+          <li><b>Solution Consulting</b><span>Enterprise SaaS &amp; CX transformation</span></li>
+          <li><b>Product Ownership</b><span>Owning backlogs and delivery</span></li>
+          <li><b>Product Management</b><span>Applied AI &amp; enterprise products — Nagarro</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact reveal" id="contact">
+      <div>
+        <h3>Let's connect</h3>
+        <p>Interested in discussing enterprise AI, product leadership or forward deployed product opportunities?</p>
+      </div>
+      <div class="contact-links">
+        <a class="primary" href="mailto:jithingangadharan1986@gmail.com">Email <span>jithingangadharan1986@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/jithin-gangadharan-5b97b341" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="https://github.com/jithingangadharan1986-collab" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Jithin Gangadharan · Bangalore, India</span>
+    <span>Illustrations for professional projects use synthetic data. No confidential client details are shown.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
 </body>
 </html>
