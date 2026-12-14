@@ -172,6 +172,10 @@
   .demonstrates .field-label { color: var(--signal-deep); }
   .demonstrates .chips { margin-top: 6px; gap: 6px; }
   .demonstrates .chip { background: #fff; font-size: 0.8rem; padding: 4px 10px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 22px; }
+  .metrics div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 10px; }
+  .metrics b { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--signal-deep); line-height: 1.1; }
+  .metrics span { font-size: 0.8rem; color: var(--ink-soft); }
   .caps { list-style: none; margin: 4px 0 0; padding: 0; }
   .caps li { position: relative; padding: 0 0 8px 18px; font-size: 0.95rem; }
   .caps li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--signal); }
@@ -370,7 +374,7 @@
     <div class="stats">
       <div class="stat"><b>14+</b><span>years across product, consulting &amp; engineering</span></div>
       <div class="stat"><b>2</b><span>live professional products — Spruce &amp; DSD</span></div>
-      <div class="stat"><b>5,000+</b><span>SKUs in Spruce's conversational catalog</span></div>
+      <div class="stat"><b>+30%</b><span>basket size from Spruce's AI recipe engine</span></div>
       <div class="stat"><b>4</b><span>independent apps built &amp; shipped end to end</span></div>
     </div>
   </div>
@@ -391,15 +395,31 @@
     <article class="case reveal">
       <div class="case-body">
         <div class="case-top"><span class="num">01</span><span class="tag tag-live">Live professional product</span></div>
-        <h3>Spruce</h3>
-        <p class="sub">Conversational AI Commerce</p>
-        <div class="field"><div class="field-label">Problem</div>
-          <p>Traditional online shopping requires customers to navigate categories and search for individual products.</p></div>
-        <div class="field"><div class="field-label">My approach</div>
-          <p>Led product development of a conversational shopping experience using GPT-4o and retrieval-augmented generation (RAG), connecting natural-language enquiries to a product catalog.</p></div>
+        <h3>Spruce — AI-Powered Grocery Commerce</h3>
+        <p class="sub">A live conversational shopping platform across a 5,000+ SKU catalog. I own the product vision and roadmap and lead an 8-person cross-functional team of engineers, designers and AI specialists.</p>
+        <div class="metrics">
+          <div><b>+30%</b><span>average basket size</span></div>
+          <div><b>+25%</b><span>session engagement</span></div>
+          <div><b>+20%</b><span>cart completion</span></div>
+        </div>
+        <div class="field"><div class="field-label">Discovery</div>
+          <p>JTBD-based discovery showed that recipe-based discovery was the real gap, ahead of three competing feature ideas. User research also revealed high search abandonment in the traditional browse-and-search experience.</p></div>
+        <div class="field"><div class="field-label">What we shipped</div>
+          <ul class="caps">
+            <li><b>GenAI / RAG recipe recommendation engine</b>: grew average basket size by 30% and session engagement by 25%</li>
+            <li><b>Conversational shopping agent</b>: the experience was redesigned around natural-language requests, which improved cart completion by 20%</li>
+          </ul></div>
+        <div class="field"><div class="field-label">Making the AI reliable</div>
+          <ul class="caps">
+            <li><b>Evaluation and guardrails</b>: a golden test set, a human-review rubric and a pre-release eval gate built into staged-rollout go/no-go decisions</li>
+            <li><b>Grounding</b>: responses grounded in the live retail catalog so the assistant can't invent products or prices</li>
+            <li><b>Response-time budget</b>: set the latency target that drove model selection, caching and retrieval tuning</li>
+          </ul></div>
+        <div class="field"><div class="field-label">Product decisions</div>
+          <p>Ran structured A/B tests across the roadmap and stopped two initiatives early when the results didn't justify further investment, moving the team's capacity to higher-leverage work.</p></div>
         <div class="demonstrates"><div class="field-label">What this demonstrates</div>
-          <div class="chips"><span class="chip">AI product ownership</span><span class="chip">Conversational UX</span><span class="chip">LLM integration</span><span class="chip">Retrieval &amp; catalog discovery</span></div></div>
-        <p class="scope"><b>Impact / scope:</b> Supports a catalog of 5,000+ SKUs. No conversion or revenue uplift is claimed.</p>
+          <div class="chips"><span class="chip">AI product ownership</span><span class="chip">JTBD discovery</span><span class="chip">Conversational UX</span><span class="chip">LLM evaluation &amp; guardrails</span><span class="chip">Experimentation</span><span class="chip">Team leadership</span></div></div>
+        <p class="scope"><b>Scope:</b> Live in production · 5,000+ SKU catalog · GPT-4o with retrieval-augmented generation (RAG).</p>
       </div>
       <div class="case-visual" aria-label="Illustration: a shopper asks for ingredients in natural language and receives matched catalog products">
         <svg viewBox="0 0 360 300" role="img">
